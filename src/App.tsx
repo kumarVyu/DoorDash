@@ -18,6 +18,9 @@ import Orders from "./pages/Orders";
 import OrderPage from "./pages/OrderPage";
 import RiderDashboard from "./pages/RiderDashboard";
 import Admin from "./pages/Admin";
+import SellerAccount from "./pages/SellerAccount";
+import RiderAccount from "./pages/RiderAccount";
+import AdminAccount from "./pages/AdminAccount";
 
 const App = () => {
   const { user, loading } = useAppData();
@@ -31,42 +34,63 @@ const App = () => {
   }
 
   if (user && user.role === "seller") {
-    return <Restaurant />;
-  }
-  if (user && user.role === "rider") {
-    return <RiderDashboard />;
-  }
-
-  if (user && user.role === "admin") {
-    return <Admin />;
-  }
-  return (
-    <>
+    return (
       <BrowserRouter>
         <Navbar />
         <Routes>
-          <Route element={<PublicRoute />}>
-            <Route path="/login" element={<Login />} />
-          </Route>
-          <Route element={<ProtectedRoute />}>
-            <Route path="/" element={<Home />} />
-            <Route
-              path="/paymentsuccess/:paymentId"
-              element={<PaymentSuccess />}
-            />
-            <Route path="/orders" element={<Orders />} />
-            <Route path="/order/:id" element={<OrderPage />} />
-            <Route path="/ordersuccess" element={<OrderSuccess />} />
-            <Route path="/address" element={<AddAddressPage />} />
-            <Route path="/checkout" element={<Checkout />} />
-            <Route path="/restaurant/:id" element={<RestaurantPage />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/select-role" element={<SelectRole />} />
-            <Route path="/account" element={<Account />} />
-          </Route>
+          <Route path="/" element={<Restaurant />} />
+          <Route path="/account" element={<SellerAccount />} />
         </Routes>
       </BrowserRouter>
-    </>
+    );
+  }
+
+  if (user && user.role === "rider") {
+    return (
+      <BrowserRouter>
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<RiderDashboard />} />
+          <Route path="/account" element={<RiderAccount />} />
+        </Routes>
+      </BrowserRouter>
+    );
+  }
+
+  if (user && user.role === "admin") {
+    return (
+      <BrowserRouter>
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Admin />} />
+          <Route path="/account" element={<AdminAccount />} />
+        </Routes>
+      </BrowserRouter>
+    );
+  }
+
+  return (
+    <BrowserRouter>
+      <Navbar />
+      <Routes>
+        <Route element={<PublicRoute />}>
+          <Route path="/login" element={<Login />} />
+        </Route>
+        <Route element={<ProtectedRoute />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/paymentsuccess/:paymentId" element={<PaymentSuccess />} />
+          <Route path="/orders" element={<Orders />} />
+          <Route path="/order/:id" element={<OrderPage />} />
+          <Route path="/ordersuccess" element={<OrderSuccess />} />
+          <Route path="/address" element={<AddAddressPage />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/restaurant/:id" element={<RestaurantPage />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/select-role" element={<SelectRole />} />
+          <Route path="/account" element={<Account />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 };
 
